@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Employee Management</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <button onclick="saveEmployee()">Save</button>
+    <button onclick="getEmployees()">Get All</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    const baseUrl = "http://localhost:8080/employees";
+
+    function saveEmployee() {
+        const name = document.getElementById("name").value;
+
+        fetch(baseUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name })
+        })
+        .then(res => res.json())
+        .then(() => {
+            document.getElementById("name").value = "";
+            getEmployees(); // refresh table
+        });
+    }
+
+    function getEmployees() {
+        fetch(baseUrl)
+        .then(res => res.json())
+        .then(data => {
+            const tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+
+            data.forEach(emp => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                    </tr>
+                `;
+            });
+        });
+    }
+
+    // Load employees when page loads
+    window.onload = getEmployees;
+</script>
+
+</body>
+</html>

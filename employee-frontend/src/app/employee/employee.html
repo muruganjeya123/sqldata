@@ -1,0 +1,25 @@
+<div style="width:600px;margin:40px auto;">
+  <h2>Employee Management</h2>
+
+  <input type="text" [(ngModel)]="employee.name" placeholder="Enter Name" />
+  <button (click)="save()">
+    {{ editId ? 'Update' : 'Save' }}
+  </button>
+
+  <table border="1" width="100%" style="margin-top:20px;">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.name }}</td>
+      <td>
+        <button (click)="edit(emp)">Edit</button>
+        <button (click)="delete(emp.id!)">Delete</button>
+      </td>
+    </tr>
+  </table>
+</div>

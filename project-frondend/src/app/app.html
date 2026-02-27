@@ -1,0 +1,14 @@
+<h2>Add Employee</h2>
+
+<input type="text" [(ngModel)]="name" placeholder="Enter Name">
+<button (click)="addEmployee()">Save</button>
+
+<hr>
+
+<h2>Employee List</h2>
+
+<ul>
+  <li *ngFor="let emp of employees">
+   <p></p> {{ emp.id }} - {{ emp.name }}
+  </li>
+</ul>
